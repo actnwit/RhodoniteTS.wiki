@@ -51,4 +51,4 @@ const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, 
 ## まとめ
 
 ここまででRhodoniteの初期化は完了です。
-あとは必要なデータをコード生成するか、またはglTFなどのファイルから読み込むなどして3Dデータを作成し、それをSystemのdrawメソッドに渡して描画を行っていきます。
+あとは必要なデータをコード生成するか、またはglTFなどのファイルから読み込むなどして3Dデータを作成し、それをExpressionインスタンスを介してSystemのprocessメソッドに渡して描画を行っていきます。
