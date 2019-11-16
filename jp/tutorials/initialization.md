@@ -34,7 +34,7 @@ system.setProcessApproachAndCanvasメソッドで、プロセスアプローチ�
 
 どのプロセスアプローチを選ぶかによってWebGLの内部処理が異なり、それぞれ長所と短所があります。
 
-```
+```javascript
 const system = Rn.System.getInstance();
 const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
 ```
