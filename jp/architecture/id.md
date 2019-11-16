@@ -20,3 +20,46 @@ Rhodoniteでは殆どのオブジェクトにIDが割り当てられており、
 
 - 同じ「XXX」であっても、UniqueID、ScopedID, TypeIDで互いに番号空間は別である。
 - 全ての種類のIDについて、採番は0起算である。負の値（特に運用上-1）は「無効または指定なし」と解釈する。
+
+## 代表的なID
+
+### EntityUID
+
+Entityのインスタンスに割り当てられるUniqueIDです。特定のEntityを取り出したり指定したりするときによく使います。
+
+```javascript
+const entityRepository = Rn.EntityRepository.getInstance();
+const meshEntity = entityRepository.createEntity([Rn.TransformComponent, Rn.SceneGraphComponent]);
+console.log(meshEntity.entityUID)
+```
+
+### ObjectUID
+
+RnObjectを継承しているクラスのインスタンスに割り当てられるUniqueIDです。EntityはRnObjectでもあるので、EntityはentityUIDとobjectUIDの両方を持っています。
+
+```javascript
+const rnObject = new RnObject();
+console.log(rnObject.objectUID);
+
+const entityRepository = Rn.EntityRepository.getInstance();
+const entity = entityRepository.createEntity([]);
+console.log(entity.objectUID);
+```
+
+### ComponentTID
+
+コンポーネントの種類を表すTypeIDです。コンパイル時点で値が確定している静的なIDでもあります。
+代表的なComponentTIDは [Rhodonite内のこのファイル](https://github.com/emadurandal/RhodoniteTS/blob/master/src/foundation/components/WellKnownComponentTIDs.ts)に記述されています。
+
+### ComponentSID
+
+コンポーネントのインスタンスのScopedIDです。
+
+```javascript
+const entityRepository = Rn.EntityRepository.getInstance();
+const meshEntity = entityRepository.createEntity([Rn.TransformComponent, Rn.SceneGraphComponent]);
+const transformComponent = meshEntity.getTransforom();
+console.log(transfomrComponent.componentSID);
+```
+
+
