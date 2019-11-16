@@ -92,13 +92,11 @@ async function main() {
  Primitiveクラスの設計はglTF2フォーマットに概念的に合うように設計されています。
 
 
-# メモリモデル
+## 設計
 
-　Rhodoniteで使用するメモリーの多くは、Bufferと呼ばれる巨大なメモリプールとして確保されており、各コンポーネントに対して、以下のように割り振られています。
-
-![image.png](../assets/images/memorylayout.png)
-
-BufferはBufferViewという領域に区分され、BufferViewはさらにAccessorという区分に分けられて管理されます。このRhodoniteのメモリモデルは、glTFフォーマットのメモリモデルにヒントを得ています。ライブラリ内のメモリ配置の殆どがこの仕組みで厳密に管理されています。GPUにテクスチャとして送信されてから、シェーダーで適切にデータフェッチすることが可能なのは、このメモリ管理の仕組みのおかげです。シェーダーで効率よくフェッチできるように、各データ間のbyteStrideやbyte Alignmentは適切に調整されています。
+1. [ID規則](./architecture/id.md)
+2. [コンポーネント](./architecture/component.md)
+3. [メモリモデル](./architecture/memory_model.md)
 
 # シェーダーについて
 
