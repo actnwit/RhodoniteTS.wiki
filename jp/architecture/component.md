@@ -8,11 +8,11 @@ RhodoniteではUnityやUnreal Engineでも見られる、コンポーネント�
 
 ### Transformコンポーネント
 
-平行移動（translate）、回転（rotate）、スケール（scale）の設定値を元に、物体の姿勢を示す変換行列を内部的に生成するコンポーネントです。
+平行移動（translate）、回転（rotate）、スケール（scale）の設定値を元に、物体の姿勢を示す変換行列を内部的に生成するコンポーネントです。3D空間上に配置するEntityであれば必須のコンポーネントです。
 
 ### SceneGraphコンポーネント
 
-物体の親子関係（シーングラフ）を形成するコンポーネントです。Transformコンポーネントが持つ姿勢の変換行列を積算してワールド行列を生成します。
+物体の親子関係（シーングラフ）を形成するコンポーネントです。Transformコンポーネントが持つ姿勢の変換行列を積算してワールド行列を生成します。こちらも、3D空間上に配置するEntityであれば必須のコンポーネントです。
 
 ### Meshコンポーネント
 
@@ -57,6 +57,8 @@ const meshEntity = entityRepository.createEntity(
 ```
 
 ### Entityに後からコンポーネントを追加する
+
+次のようにします。
 
 ```javascript
 entityRepository.addComponentsToEntity([AnimationComponent], meshEntity.entityUID);
@@ -205,5 +207,5 @@ Createステージでは、$Createメソッドが実行されることになり�
         - コンポーネントのプロセス処理を行う
           - 現在の処理ステージの処理対象のEntity群を、現在の処理ステージに対応するComponentクラスのインスタンスメソッドで処理していく。
 
-分かりやすくいうと、CreateやLoad、Renderといった「処理のステージ」が一番大きな処理の段階です。
+端的にいえば、CreateやLoad、Renderといった「処理のステージ」が一番大きな処理の段階です。
 それぞれの処理のステージにおいて、さらにコンポーネント単位で処理が行われ、そのコンポーネントの処理では、そのコンポーネントを所持しているEntityの数だけ、コンポーネントインスタンスが一気に流れるように大量処理されることになります。
