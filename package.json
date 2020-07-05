@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/emadurandal/RhodoniteTSDoc#readme",
   "devDependencies": {
+    "honkit": "^3.5.2",
     "textlint": "^11.6.3",
     "textlint-rule-preset-ja-spacing": "^2.0.1",
     "textlint-rule-preset-ja-technical-writing": "^3.1.3",
