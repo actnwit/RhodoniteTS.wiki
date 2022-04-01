@@ -1,10 +1,10 @@
-# Rhodoniteドキュメント
+# RhodoniteTS Document (Japanese)
 
-[イントロダクション](./introduction.md)
+## [イントロダクション](./introduction.md)
 
 ## 設計
 
-1. [[ID規則]]
+1. [ID規則](./architecture/id.md))
 2. [コンポーネント](./architecture/component.md)
 3. [メモリモデル](./architecture/memory_model.md)
 
