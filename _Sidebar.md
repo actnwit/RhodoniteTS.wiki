@@ -1,12 +1,12 @@
 # RhodoniteTS Document (Ja)
 
-## [イントロダクション](./introduction.md)
+## [[イントロダクション]]
 
 ## 設計
 
-1. [ID規則](./architecture/id.md)
-2. [コンポーネント](./architecture/component.md)
-3. [メモリモデル](./architecture/memory_model.md)
+1. [[ID規則]]
+2. [[コンポーネント]]
+3. [[メモリモデル]]
 
 ## サンプル
 
