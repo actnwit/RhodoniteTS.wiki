@@ -21,4 +21,6 @@
 * https://bit.ly/2L7RJYm (Sponza)
 * https://bit.ly/3hpUzZb (Polly)
 
-# [[コントリビュートについて]]
+# コントリビュートについて
+
+1. [[コントリビュートの種類]]
