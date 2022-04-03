@@ -33,7 +33,7 @@ In system.setProcessApproachAndCanvas method, specify the process approach and t
 Depending on which process approach is chosen, WebGL's internal processing will differ.
 For the latest Rhodonite we recommend FastestWebGL2.
 
-````javascript
+```javascript
 const system = Rn.System.getInstance();
 const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
 ```
