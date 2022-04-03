@@ -1,4 +1,4 @@
-# RhodoniteTS Document (Eng)
+# RhodoniteTS Document (English)
 
 ## [[Introduction]]
 
@@ -12,7 +12,7 @@
 6. [[Shader Design]]
 
 
-# RhodoniteTS Document (Ja)
+# RhodoniteTS Document (Japanese)
 
 ## [[イントロダクション]]
 
