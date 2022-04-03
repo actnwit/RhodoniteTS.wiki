@@ -1,5 +1,6 @@
 # RhodoniteTS Document (Eng)
 
+## [[Introduction]]
 (WIP)
 
 # RhodoniteTS Document (Ja)
