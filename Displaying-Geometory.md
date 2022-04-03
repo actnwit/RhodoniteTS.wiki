@@ -83,16 +83,11 @@ function readyBasicVerticesData() {
 }
 
 const load = async function () {
-    Rn.Config.maxCameraNumber = 20;
     await Rn.ModuleManager.getInstance().loadModule('webgl');
     await Rn.ModuleManager.getInstance().loadModule('pbr');
     const system = Rn.System.getInstance();
     const c = document.getElementById('world');
-    //const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.FastestWebGL1, c);
-    //const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, c);
-    const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.FastestWebGL2, c);
-    //const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL2, c);
-    gl.enable(gl.DEPTH_TEST);
+    system.setProcessApproachAndCanvas(Rn.ProcessApproach.FastestWebGL2, c);
 
     resizeCanvas();
     
@@ -103,15 +98,10 @@ const load = async function () {
     function resizeCanvas() {
         c.width = window.innerWidth;
         c.height = window.innerHeight;
-        gl.viewport(0, 0, c.width, c.height);
+        system.resizeCanvas(c.width, c.height);
     }
     
-    gl.clearColor(1.0, 1.0, 1.0, 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
     const primitive = readyBasicVerticesData();
-
-    Rn.MeshRendererComponent.manualTransparentSids = [];
 
     const entities = [];
     const originalMesh = new Rn.Mesh();
@@ -122,13 +112,7 @@ const load = async function () {
     const meshComponent = firstEntity.getMesh();
     meshComponent.setMesh(originalMesh);
 
-    const startTime = Date.now();
-    let p = null;
-    const rotationVec3 = Rn.MutableVector3.zero();
-    let count = 0
-
     const draw = function(time) {
-
         system.processAuto();
         requestAnimationFrame(draw);
     }
