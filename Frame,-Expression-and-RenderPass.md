@@ -56,14 +56,14 @@ renderPass2.setFramebuffer(framebuffer_fxaatarget);
 system.process([expression]);
 ```
 
-# Frame
+## Frame
 
 A Frame holds drawing information for one frame, specifically, it has an array of Expressions inside.
 By passing a Frame instance to the System.process() method, a frame is drawn.
 
 As a relatively recently introduced class, it is not required for drawing. As before, the System.process() method also accepts an array of Expression.
 
-# Overall image
+## Overall image
 The image is as follows
 
 - Frame (not required)
