@@ -15,8 +15,9 @@
 
 1. [[Install]]
 2. [[Initialization]]
-3. [[Displaying glTF]]
-4. [[Material Usage]]
+3. [[Displaying Geometory]]
+4. [[Displaying glTF]]
+5. [[Material Usage]]
 
 ## Sample
 
