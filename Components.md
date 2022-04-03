@@ -50,10 +50,6 @@ This component is responsible for light functions. Currently supports point ligh
 
 Components for playing back effects from the open-source effects tool `Effekseer`.
 
-### SparkGear Component
-
-Components for playing back effects from the commercial effects tool `SparkGear`.
-
 ## Entity and Component
 
 ### Create and mount a Component when creating an Entity.
