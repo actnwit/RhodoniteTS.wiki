@@ -121,9 +121,8 @@ const load = async function () {
 }
 
 document.body.onload = load;
-
 ```
 
 The jsfiddle version is here.
 
-https://jsfiddle.net/bevr504d/6/
+https://jsfiddle.net/djmkes56/17/
