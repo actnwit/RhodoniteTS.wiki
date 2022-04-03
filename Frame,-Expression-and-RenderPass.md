@@ -9,7 +9,7 @@ You can also specify the camera to be used for rendering in the render pass.
 A render pass cannot be passed to the System.process method without modification.
 It must be added to a class called expression that summarizes the render path.
 
-````javascript
+```javascript
 const renderPass1 = new Rn.RenderPass();
 const framebuffer = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 1, {})
 renderPass1.toClearColorBuffer = true;
@@ -25,7 +25,7 @@ By adding multiple RenderPasses to an Expression, it is possible to achieve such
 In addition, the System.process method accepts an array of Expression as its argument.
 By writing the CG expressions you want to display one by one as an Expression, and passing these multiple expressions (=Expression) as an array to the System.process method, it is possible to display complex CG images consisting of multiple expressions.
 
-````javascript
+```javascript
 const expression = new Rn.Expression();
 const renderPass1 = new Rn.RenderPass();
 renderPass1.toClearColorBuffer = true;
