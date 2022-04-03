@@ -1,6 +1,6 @@
 　Much of the memory used by Rhodonite is allocated as a huge memory pool called Buffer, which is allocated to each component as follows
 
-! [memorylayout](https://user-images.githubusercontent.com/3821214/161286079-35a5262e-7ca0-44d8-9950-ae617dd68ea9.png)
+![memorylayout](https://user-images.githubusercontent.com/3821214/161286079-35a5262e-7ca0-44d8-9950-ae617dd68ea9.png)
 
 ## glTF-inspired management method
 
