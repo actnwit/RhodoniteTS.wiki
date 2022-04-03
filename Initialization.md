@@ -62,4 +62,4 @@ const system = Rn.System.getInstance();
 const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
 ```
 
-Rhodonite initialization is now complete. Now it is time to create 3D data by writing the necessary data in code or reading it from a file such as glTF, etc., and pass it to the process method of System via an Expression instance for rendering. The specific method is explained on the next page.
+Rhodonite initialization is now complete. Now it is time to create 3D data by writing the necessary data in code or importing it from a file such as glTF, etc., and pass it to the process method of System via an Expression instance for rendering. The specific method is explained on the next page.
