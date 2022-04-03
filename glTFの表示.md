@@ -25,6 +25,11 @@ RnMはglTFの各項目のインデックスで結ばれた論理的な接続関�
     );
     const modelConverter = Rn.ModelConverter.getInstance();
     const rootGroup = modelConverter.convertToRhodoniteObject(rnm);
+
+    const expression = new Rn.Expression();
+    const renderPass = new Rn.RenderPass();
+    renderPass.addEntities([rootGroup]);
+    expression.addRenderPass([renderPass]);
 ```
 
 ## 参考サンプル
