@@ -8,6 +8,13 @@ By loading one or more components onto an Entity, meaning an object in 3D space,
 
 This component internally generates a transformation matrix that indicates the object's orientation based on the translate, rotate, and scale settings.
 
+```typescript
+const cubeTransformComponent = cubeEntity.getTransform();
+cubeTransformComponent.translate = Rn.Vector3.fromCopy3(0, 3, 0);
+cubeTransformComponent.rotate = Rn.Vector3.fromCopy3(90, 0, 0);
+cubeTransformComponent.scale = Rn.Vector3.fromCopy3(2, 2, 2);
+```
+
 ### SceneGraph component
 
 This component forms the parent-child relationship (scene graph) of an object and generates a world matrix by integrating the transformation matrix of the Transform component. This component is also required for Entity that places objects in 3D space.
