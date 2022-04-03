@@ -3,13 +3,33 @@ Rhodonite supports glTF1 and glTF2 and VRM.
 
 ## Minimum code description
 
+### Using GltfImporter
 The easiest way is to use the GltfImporter class.
 This class automatically determines glTF1 and glTF2 and VRM and loads them appropriately.
 The import method of this class returns an expression when called using await. This expression can be passed directly to the process method of the System class for drawing.
 
 ```typescript
 const importer = Rn.GltfImporter.getInstance();
-const expressionMain = await importer.import(gltfUrl, loadOption);
+const expression = await importer.import(gltfUrl, loadOption);
+```
+
+## Use Gltf1Importer or Gltf2Importer
+
+There are also version-specific Importers, such as the Gltf1Importer or Gltf2Importer. These return data in a proprietary format called RnM, rather than expression.
+RnM is the glTF data in which the logical connection relationships between the indexes of the glTF items are resolved to references to the actual objects.
+This is passed to ModelConverter to obtain the Entity of the root of the scene graph of the read glTF.
+
+```typescript
+    const rnm = await importer.import(
+      '... /... /... /assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'.
+    );
+    const modelConverter = Rn.ModelConverter.getInstance();
+    const rootGroup = modelConverter.convertToRhodoniteObject(rnm);
+
+    const expression = new Rn.Expression();
+    const renderPass = new Rn.RenderPass();
+    renderPass.addEntities([rootGroup]);
+    expression.addRenderPasses([renderPass]);
 ```
 
 ## Sample for reference
@@ -17,4 +37,3 @@ const expressionMain = await importer.import(gltfUrl, loadOption);
 - [glTFImporter](https://github.com/actnwit/RhodoniteTS/tree/master/samples/test_e2e/GltfImporter-draco-extension)
 - [glTF1Importer Sample](https://github.com/actnwit/RhodoniteTS/tree/master/samples/test_e2e/Gltf1Importer)
 - [glTF2Importer Sample](https://github.com/actnwit/RhodoniteTS/tree/master/samples/test_e2e/Gltf2Importer)
-
