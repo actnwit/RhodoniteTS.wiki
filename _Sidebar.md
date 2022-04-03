@@ -11,7 +11,7 @@
 1. [[ID規則]]
 2. [[コンポーネント]]
 3. [[メモリモデル]]
-4. [[ExpressionとRenderPass]]
+4. [[FrameとExpressionとRenderPass]]
 5. [[ジオメトリ]]
 6. [[シェーダー設計]]
 
