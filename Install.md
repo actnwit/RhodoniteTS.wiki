@@ -2,11 +2,9 @@ Rhodonite can be installed in the following two ways
 
 ## Using npm repository
 
-Rhodonite can also be installed using npm. This is a prerequisite to use and knowledgable about Rhodonite in combination with a module bundler such as webpack or Browserify.
-
 ### Installing Rhodonite with npm
 
-Rhodonite can be installed from a terminal with the following command
+You can install Rhodonite using npm with the following command
 
 ```bash
 $ npm install rhodonite
