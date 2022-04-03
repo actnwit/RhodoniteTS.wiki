@@ -14,6 +14,6 @@ const expressionMain = await importer.import(gltfUrl, loadOption);
 
 ## 参考サンプル
 
-- [glTF1Importer Sample](https://github.com/emadurandal/RhodoniteTS/tree/master/samples/simple/Gltf1Importer)
-- [glTF2Importer Sample](https://github.com/emadurandal/RhodoniteTS/tree/master/samples/simple/Gltf2Importer)
+- [glTF1Importer Sample](https://github.com/actnwit/RhodoniteTS/tree/master/samples/test_e2e/Gltf1Importer)
+- [glTF2Importer Sample](https://github.com/actnwit/RhodoniteTS/tree/master/samples/test_e2e/Gltf2Importer)
 
