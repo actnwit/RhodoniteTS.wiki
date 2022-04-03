@@ -33,6 +33,7 @@ renderPass1.cameraComponent = cameraComponent;
 const renderPass2 = new Rn.RenderPass();
 renderPass2.toClearColorBuffer = true;
 renderPass2.cameraComponent = cameraComponent;
+
 const renderPass_fxaa = new Rn.RenderPass();
 renderPass_fxaa.toClearColorBuffer = true;
 const cameraEntity_fxaa = entityRepository.createEntity([Rn.TransformComponent, Rn.SceneGraphComponent, Rn.CameraComponent])
