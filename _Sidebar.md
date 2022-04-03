@@ -16,8 +16,9 @@
 1. [[Install]]
 2. [[Initialization]]
 3. [[Displaying Geometory]]
-4. [[Displaying glTF]]
-5. [[Material Usage]]
+4. [[Transform and SceneGraph]]
+5. [[Displaying glTF]]
+6. [[Material Usage]]
 
 ## Sample
 
