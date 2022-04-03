@@ -10,7 +10,7 @@ RhodoniteはglTF1とglTF2、VRMをサポートしています。
 
 ```typescript
 const importer = Rn.GltfImporter.getInstance();
-const expressionMain = await importer.import(gltfUrl, loadOption);
+const expression = await importer.import(gltfUrl, loadOption);
 ```
 
 ## Gltf1ImporterまたはGltf2Importerを使う
