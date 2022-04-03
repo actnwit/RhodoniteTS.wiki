@@ -19,6 +19,13 @@ cubeTransformComponent.scale = Rn.Vector3.fromCopy3(2, 2, 2);
 
 This component forms the parent-child relationship (scene graph) of an object and generates a world matrix by integrating the transformation matrix of the Transform component. This component is also required for Entity that places objects in 3D space.
 
+```typescript
+const groupEntity = Rn.EntityHelper.createSceneGraphEntity();
+const cubeEntity = Rn.MeshHelper.createCube();
+const groupSceneGraphComponent = groupEntity.getSceneGraph();
+groupSceneGraphComponent.addChild(cubeEntity.getSceneGraph());
+```
+
 ### Mesh component
 
 This component holds polygon mesh data.
