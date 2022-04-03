@@ -38,10 +38,10 @@ In this method, the Rhodonite runtime (js file for execution) is copied to the p
 There is a `dist` directory in the Rhodonite GitHub repository.
 Clone the repository and build will generate the Rhodonite runtime under the dist directory.
 
-! [dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
+![dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
 
 Or, you can also visit the CI (automated testing) results page ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/ You can also Zip download the contents of the dist folder from the Artifact column of the link where the test was successful in actions/workflows/test.yml).
-! [image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
+![image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
 
 Copy `rhodonite.js` in the `dist` directory or its minify version `rhodonite.min.js` under the project folder. In the following, we will deal with an example using `rhodonite.js`, but you can replace it with `rhodonite.min.js` without any problem.
 
