@@ -55,14 +55,14 @@ renderPass2.setFramebuffer(framebuffer_fxaatarget);
 system.process([expression]);
 ```
 
-# Frame
+## Frame
 
 フレーム(Frame)は１フレーム分の描画情報を持っており、具体的には内部にエクスプレッション（Expression）の配列を持ちます。
 System.process()メソッドにFrameインスタンスを渡すことで、その１フレーム分の描画が行われます。
 
 比較的最近登場したクラスであるため、描画のために必須ではありません。従来通り、System.process()メソッドはExpressionの配列も受け入れます。
 
-# 全体のイメージ
+## 全体のイメージ
 次のようなイメージです。
 
 - フレーム（必須ではない）
