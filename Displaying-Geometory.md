@@ -103,7 +103,6 @@ const load = async function () {
     
     const primitive = readyBasicVerticesData();
 
-    const entities = [];
     const originalMesh = new Rn.Mesh();
     originalMesh.addPrimitive(primitive);
     
@@ -125,4 +124,4 @@ document.body.onload = load;
 
 The jsfiddle version is here.
 
-https://jsfiddle.net/djmkes56/17/
+https://jsfiddle.net/5r7pwkey/1/
