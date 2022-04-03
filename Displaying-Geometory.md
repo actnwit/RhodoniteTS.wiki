@@ -1,4 +1,4 @@
-## To use the basic shapes provided by Rhodonite
+## To use the basic shapes
 
 Several basic shapes can be created using the MeshHelper class. These functions return the entities of the basic shapes created.
 
