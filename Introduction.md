@@ -39,7 +39,7 @@ By having entities, which are entities in the 3D space, carry various components
 
 ````javascript
 async function main() {
-    // Load the WebGL module
+    // Load WebGL module
     await Rn.ModuleManager.getInstance().loadModule('webgl');
 
     // Obtain System instance and specify the drawing processing method (UniformWebGL1 in this case) and the canvas to draw to
@@ -71,8 +71,7 @@ async function main() {
     // Create Primitive object with vertex data
     const primitive = Primitive.createPrimitive({
         indices: indices,
-        attributeCompositionTypes: [CompositionType.Vec3, CompositionType.Vec3],
-        attributeSemantics: [VertexAttribute.Position, VertexAttribute.Color0],
+        attributeSemantics: [VertexAttribute.Position.XYZ, VertexAttribute.Color0.XYZ],
         attributes: [positions, colors],
         material: void 0,
         primitiveMode: PrimitiveMode.Triangles
@@ -80,11 +79,12 @@ async function main() {
 
     // Add Primitive to Entity's Mesh component
     const meshComponent = firstEntity.getMesh();
-    meshComponent.addPrimitive(primitive);
-
+    const mesh = new Rn.Mesh();
+    mesh.addPrimitive(primitive);
+    meshComponent.setMesh(mesh);
 
     // Drawing.
-    // The existence of an Entity is internally known by Rhodonite when it is created, so there is no need for the programmer to explicitly register the Entity in the system.
+    // The existence of Entity is known internally by Rhodonite when it is created, so there is no need for the programmer to explicitly register Entity in the system.
     const draw = function(time) {
         system.processAuto();
         requestAnimationFrame(draw);
