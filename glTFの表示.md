@@ -29,7 +29,7 @@ RnMはglTFの各項目のインデックスで結ばれた論理的な接続関�
     const expression = new Rn.Expression();
     const renderPass = new Rn.RenderPass();
     renderPass.addEntities([rootGroup]);
-    expression.addRenderPass([renderPass]);
+    expression.addRenderPasses([renderPass]);
 ```
 
 ## 参考サンプル
