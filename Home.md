@@ -1,4 +1,4 @@
-Welcome to the RhodoniteTS wiki!
+Welcome to RhodoniteTS wiki!
 
 English: [[Introduction]]
 
