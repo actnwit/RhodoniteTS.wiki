@@ -5,11 +5,11 @@
 ## Design
 
 1. [[Code of Identifiers]]
-2. [[コンポーネント]]
-3. [[メモリモデル]]
-4. [[FrameとExpressionとRenderPass]]
-5. [[ジオメトリ]]
-6. [[シェーダー設計]]
+2. [[Components]]
+3. [[Memory Models]]
+4. [[Frame, Expression and RenderPass]]
+5. [[Geometories]]
+6. [[Shader Design]]
 
 
 # RhodoniteTS Document (Ja)
