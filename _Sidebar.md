@@ -8,7 +8,7 @@
 2. [[Components]]
 3. [[Memory Models]]
 4. [[Frame, Expression and RenderPass]]
-5. [[Geometories]]
+5. [[Geometory]]
 6. [[Shader Design]]
 
 
