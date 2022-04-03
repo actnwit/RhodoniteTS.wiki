@@ -1,7 +1,16 @@
 # RhodoniteTS Document (Eng)
 
 ## [[Introduction]]
-(WIP)
+
+## Design
+
+1. [[Code of Identifiers]]
+2. [[コンポーネント]]
+3. [[メモリモデル]]
+4. [[FrameとExpressionとRenderPass]]
+5. [[ジオメトリ]]
+6. [[シェーダー設計]]
+
 
 # RhodoniteTS Document (Ja)
 
