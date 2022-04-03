@@ -1,10 +1,10 @@
 RhodoniteでのglTFの表示のやり方を説明します。
-RhodoniteはglTF1とglTF2の両方をサポートしています。
+RhodoniteはglTF1とglTF2、VRMをサポートしています。
 
 ## 最小限のコードの説明
 
 一番簡単な方法は、GltfImporterクラスを使うことです。
-このクラスはglTF1とglTF2のバージョンを自動的に判定してどちらも適切にロードします。
+このクラスはglTF1とglTF2、VRMを自動的に判定して適切にロードします。
 このクラスのimportメソッドはawaitを使って呼び出すとexpressionを返します。このexpressionはそのままSystemクラスのprocessメソッドに渡して描画できます。
 
 ```typescript
