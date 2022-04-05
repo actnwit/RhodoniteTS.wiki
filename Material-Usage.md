@@ -3,7 +3,7 @@
 Rhodonite has many material classes. To generate them, use the MaterialHelper class.
 
 ```typescript
-const material = MaterialHelper.createPBRUberMaterial()
+const material = MaterialHelper.createPbrUberMaterial()
 ```
 
 ## Setting shader parameters to Material
