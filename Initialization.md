@@ -1,39 +1,11 @@
-Initialization of Rhodonite is simple and consists of two main steps
+Initialization of Rhodonite is simple.
 
-- Load the required dynamic modules.
-- Initialization of WebGL
+In the Rn.System.init method, specify the process approach and the Canvas to draw to.
 
-## Load required modules
-
-Rhodonite utilizes Code Splitting (separating code as modules and loading them dynamically as needed) with the Webpack bundler.
-Therefore, all modules required for application development must first be processed for module loading.
-
-WebGL-related processing is also separated as a module, so you must load at least the `webgl` module in effect.
-
-```javascript
-// Load the WebGL module
-await Rn.ModuleManager.getInstance().loadModule('webgl');
-```
-
-If you want to display glTF2, etc., you will need to load the `pbr` module as well, as it needs to support physics-based rendering.
-
-```javascript
-// load WebGL module
-await Rn.ModuleManager.getInstance().loadModule('webgl');
-// load PBR (physics-based rendering) module
-await Rn.ModuleManager.getInstance().loadModule('pbr');
-```
-
-## Initialize WebGL
-
-Next, initialize WebGL.
-Rn.System.getInstance() to obtain an instance of the System class (only one exists), and then
-In system.setProcessApproachAndCanvas method, specify the process approach and the Canvas to draw to.
-
-Depending on which process approach is chosen, WebGL's internal processing will differ.
+Depending on which process approach is chosen, the internal processing of WebGL differs.
 For the latest Rhodonite we recommend FastestWebGL2.
 
-```javascript
+````javascript
 const system = Rn.System.getInstance();
 const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
 ```
@@ -52,14 +24,13 @@ const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, 
 The following is a summary of the code up to this point.
 
 ```typescript
-// Load the WebGL module
-await Rn.ModuleManager.getInstance().loadModule('webgl');
-// load PBR (physics-based rendering) module
-await Rn.ModuleManager.getInstance().loadModule('pbr');
-
 const system = Rn.System.getInstance();
-// Set up System (specify process approach and pass the canvas)
-const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
+// Set up System (specify process approach and pass in canvas)
+Rn.System.init({
+  approach: Rn.ProcessApproach.FastestWebGL2,
+  canvas: document.getElementById('world')
+});
 ```
 
-Rhodonite initialization is now complete. Now it is time to create 3D data by writing the necessary data in code or importing it from a file such as glTF, etc., and pass it to the process method of System via an Expression instance for rendering. The specific method is explained on the next page.
+Rhodonite initialization is now complete.
+Now it is time to create 3D data by writing the necessary data in code or reading it from a file such as glTF, and pass it to the System's process method via an Expression instance for rendering. The specific method is explained on the next page.
