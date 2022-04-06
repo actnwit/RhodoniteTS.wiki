@@ -9,8 +9,7 @@ RhodoniteはglTF1とglTF2、VRMをサポートしています。
 このクラスのimportメソッドはawaitを使って呼び出すとexpressionを返します。このexpressionはそのままSystemクラスのprocessメソッドに渡して描画できます。
 
 ```typescript
-const importer = Rn.GltfImporter.getInstance();
-const expression = await importer.import(gltfUrl, loadOption);
+const expression = await Rn.GltfImporter.import(gltfUrl, loadOption);
 ```
 
 ## Gltf1ImporterまたはGltf2Importerを使う
@@ -20,7 +19,7 @@ RnMはglTF2の各項目のインデックスで結ばれた論理的な接続関
 これをModelConverterに渡すことで読み込んだglTFのシーングラフのルートのEntityを得ます。
 
 ```typescript
-    const rnm = await importer.import(
+    const rnm = await Rn.Gltf2Importer.import(
       '../../../assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'
     );
     const modelConverter = Rn.ModelConverter.getInstance();
