@@ -6,7 +6,7 @@ Depending on which process approach is chosen, the internal processing of WebGL 
 For the latest Rhodonite we recommend FastestWebGL2.
 
 ```javascript
-const system = Rn.System.getInstance();
+const system = await Rn.System.getInstance();
 const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
 ```
 
