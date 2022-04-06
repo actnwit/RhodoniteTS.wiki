@@ -22,8 +22,7 @@ This is passed to ModelConverter to obtain the Entity of the root of the scene g
     const rnm = await Rn.Gltf2Importer.import(
       '... /... /... /assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'.
     );
-    const modelConverter = Rn.ModelConverter.getInstance();
-    const rootGroup = modelConverter.convertToRhodoniteObject(rnm);
+    const rootGroup = Rn.ModelConverter.convertToRhodoniteObject(rnm);
 
     const expression = new Rn.Expression();
     const renderPass = new Rn.RenderPass();
