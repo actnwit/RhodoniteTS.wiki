@@ -9,8 +9,7 @@ This class automatically determines glTF1 and glTF2 and VRM and loads them appro
 The import method of this class returns an expression when called using await. This expression can be passed directly to the process method of the System class for drawing.
 
 ```typescript
-const importer = Rn.GltfImporter.getInstance();
-const expression = await importer.import(gltfUrl, loadOption);
+const expression = await Rn.GltfImporter.import(gltfUrl, loadOption);
 ```
 
 ## Use Gltf1Importer or Gltf2Importer
@@ -20,7 +19,7 @@ RnM2 is the glTF2 data in which the logical connection relationships between the
 This is passed to ModelConverter to obtain the Entity of the root of the scene graph of the read glTF.
 
 ```typescript
-    const rnm = await importer.import(
+    const rnm = await Rn.Gltf2Importer.import(
       '... /... /... /assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'.
     );
     const modelConverter = Rn.ModelConverter.getInstance();
