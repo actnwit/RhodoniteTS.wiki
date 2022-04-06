@@ -9,7 +9,7 @@ Rhodonite is a web3D library written in TypeScript.
 　It employs a component-oriented design, which is also seen in the Unity game engine.
 By having entities, which are entities in the 3D space, carry various components, "objects" are given functions.
 
-　A component is a minimal unit of various functions that gives an "object" capabilities and is represented by a TypeScript class.
+　A component is a minimal unit of various functions that gives an "object" capabilities, and is represented by a TypeScript class.
 　
 　Components, which are the unit of functionality, are mounted on entities, which are the containers, to increase their functionality.
 
@@ -29,7 +29,7 @@ By having entities, which are entities in the 3D space, carry various components
 　The blittable memory architecture avoids this bottleneck by sending all data to the GPU at once as a texture without using setUniform.
 
 　This mechanism provides particularly high performance when a large number of geometry batches must be drawn (instance drawing) with a relatively small number of polygons.
-　Even in the case of non-instanced rendering, the system avoids heavy setUniform-type processing, resulting in higher performance in many cases than with normal rendering methods.
+　Even in the case of non-instance rendering, the system avoids heavy setUniform-type processing, resulting in higher performance in many cases than with normal rendering methods.
 
 　It is also suitable for cases where shaders must access complex and large amounts of data, such as in games.
 　
@@ -39,15 +39,15 @@ By having entities, which are entities in the 3D space, carry various components
 
 ````javascript
 async function main() {
-    // Load WebGL module
-    await Rn.ModuleManager.getInstance().loadModule('webgl');
 
-    // Obtain System instance and specify the drawing processing method (UniformWebGL1 in this case) and the canvas to draw to
-    const system = Rn.System.getInstance();
-    const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL2, document.getElementById('world'));
+    // Rhodonite initialization. Specify the drawing processing method (UniformWebGL2 in this case) and the canvas to draw to
+    const gl = Rn.System.init({
+      approach: Rn.ProcessApproach.UniformWebGL2,
+      canvas: document.getElementById('world')
+    });
 
-    // Create Component-loaded Entity
-    const firstEntity = EntityHelper.createMesh();
+    // Creation of Component-loaded Entity
+    const firstEntity = EntityHelper.createMeshEntity();
 
     // create vertex data
     const indices = new Float32Array([
