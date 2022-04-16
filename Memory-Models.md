@@ -1,4 +1,4 @@
-　Much of the memory used by Rhodonite is allocated as a huge memory pool called Buffer, which is allocated to each component as follows
+　Much of the memory used by Rhodonite is allocated as a huge memory pool called Buffer, which is allocated to each component　and material as follows
 
 ![MemoryLayout](https://user-images.githubusercontent.com/3821214/163668732-73265eb5-27da-42df-8a8c-a4357db7384d.png)
 
