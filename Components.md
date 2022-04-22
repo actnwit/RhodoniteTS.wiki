@@ -80,10 +80,10 @@ Rhodonite first creates a System instance, then builds an Expression, and finall
 
 ```javascript
 // Initializes Rhodonite
-await Rn.ModuleManager.getInstance().loadModule('webgl');
-await Rn.ModuleManager.getInstance().loadModule('pbr');
-const system = Rn.System.getInstance();
-const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, document.getElementById('world'));
+const gl = system.init({
+  approach: Rn.ProcessApproach.UniformWebGL2,
+  canvas: document.getElementById('world')
+});
 
 // constructs expressions
 ...
@@ -91,7 +91,7 @@ const gl = system.setProcessApproachAndCanvas(Rn.ProcessApproach.UniformWebGL1, 
 // drawing
 const draw = function (time) {
 
-  system.process([expression]);
+  Rn.System.process([expression]);
 
   requestAnimationFrame(draw);
 };
