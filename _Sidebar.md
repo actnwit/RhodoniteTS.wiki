@@ -2,6 +2,10 @@
 
 ## [[Introduction]]
 
+## Status
+
+- [[glTF Extensions]]
+
 ## Design
 
 1. [[Code of Identifiers]]
