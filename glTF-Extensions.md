@@ -1,4 +1,4 @@
-# glTF 2.0 Extensions support status
+# glTF 2.0 Extensions support status at latest master
 
 - [x] [KHR_draco_mesh_compression](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_draco_mesh_compression) 
 - [ ] [KHR_lights_punctual](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_lights_punctual)
