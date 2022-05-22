@@ -7,7 +7,7 @@ For the latest Rhodonite we recommend FastestWebGL2.
 
 ```javascript
 await Rn.System.init({
-  approach: Rn.ProcessApproach.UniformWebGL2,
+  approach: Rn.ProcessApproach.FastestWebGL2,
   canvas: document.getElementById('world')
 };
 ```
