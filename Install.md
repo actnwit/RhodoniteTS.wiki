@@ -143,3 +143,16 @@ async function load() {
   ...
 
 ```
+
+Convey the TypeScript code as follows
+
+```bash
+$ npx tsc . /main.ts --lib es2015,dom --target es2015 --module umd --moduleResolution node
+```
+
+Now that we have compiled the TypeScript code as a UMD, we can use reqiurejs or something similar to load it in the browser.
+
+```html
+<script src="dist/umd/rhodonite.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="main.js"></script>
+````
