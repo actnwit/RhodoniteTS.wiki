@@ -1,6 +1,6 @@
 Rhodonite can be installed in the following two ways
 
-## Using npm repository
+## Using from npm repository
 
 Rhodonite can be installed using npm.
 
