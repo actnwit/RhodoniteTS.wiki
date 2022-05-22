@@ -1,27 +1,27 @@
-Rhodoniteは以下の2通りの方法で導入できます。
+Rhodonite can be installed in the following two ways
 
-## npmリポジトリを利用する方法
+## Using npm repository
 
-Rhodoniteはnpmを用いて導入することができます。
+Rhodonite can be installed using npm.
 
-### npmを用いたRhodoniteのインストール
+### Installing Rhodonite using npm
 
-ターミナルから以下のコマンドでRhodoniteをインストールできます。
+You can install Rhodonite from a terminal with the following command.
 
 ```bash
 $ npm install rhodonite
 ```
 
-### webpackと併用した場合のコーディング例
+### Coding example when used with webpack
 
-RhodoniteにはCommonJS版があり、Webpackなどのバンドラーを用いて利用することができます。
-（ブラウザはCommonJSを直接扱えないためです。）
+Rhodonite has a CommonJS version, which can be used with bundlers such as Webpack.
+(This is because browsers cannot handle CommonJS directly.)
 
-以下はTypeScriptを用いた一例です。
+The following is an example using TypeScript.
 
 ```ts
 // main.ts
-import Rn from 'rhodonite'; // CommonJSとして利用
+import Rn from 'rhodonite'; // use as CommonJS
 
 document.body.onload = async function load() {
   const gl = await Rn.System.init({
@@ -29,17 +29,17 @@ document.body.onload = async function load() {
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
 
-  // 3Dモデルの読み込みやdrawコールなど
+  // loading 3D models, draw calls, etc.
 }
 ```
 
-### ESModuleとして使う場合
+### Using as an ESModule
 
-ESModuleとして利用することもできます。以下はTypeScriptでの例です。
-Webpackなどのバンドラーの利用が難しい場合は、ESModule版の利用を推奨します。
+You can also use it as an ESModule. The following is an example in TypeScript.
+If you have difficulty using bundlers such as Webpack, we recommend using the ESModule version.
 
-```
-<!-- index.html -->
+```html
+<! -- index.html -->
 ...
 <script type="module" src="main.js">
 ...
@@ -47,7 +47,7 @@ Webpackなどのバンドラーの利用が難しい場合は、ESModule版の�
 
 ```ts
 // main.ts
-import Rn from 'rhodonite/dist/esm/index.js'; // ESModuleとして利用
+import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
 
 document.body.onload = async function load() {
   const gl = await Rn.System.init({
@@ -55,7 +55,7 @@ document.body.onload = async function load() {
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
 
-  // 3Dモデルの読み込みやdrawコールなど
+  // loading 3D models, draw calls, etc.
 }
 ```
 
@@ -71,38 +71,38 @@ document.body.onload = async function load() {
 }
 ```
 
-## GitHubリポジトリ内のランタイムを使用する方法
+## How to use the runtime in the GitHub repository
 
-この方法では、導入したいプロジェクトフォルダーにRhodoniteランタイム（実行用のjsファイル）をコピーし、それを参照して利用します。
+In this method, you copy the Rhodonite runtime (the js file for execution) to the project folder where you want to deploy it, and refer to it for use.
 
-### Rhodoniteランタイムのコピー
+### Copy the Rhodonite runtime
 
-RhodoniteのGitHubリポジトリには`dist`ディレクトリが存在します。
-リポジトリをCloneしてbuildを行うと、dist/umdディレクトリ以下にRhodoniteランタイムが生成されます。
+There is a `dist` directory in the Rhodonite GitHub repository.
+Clone the repository and do build, Rhodonite runtime will be generated under the dist/umd directory.
 
-![dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
+! [dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
 
-または、CI(自動テスト)結果ページ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml))のテストが成功したリンク先のArtifactの欄からdistフォルダの内容をZipダウンロードして入手することも可能です。
-![image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
+Or, the CI (automated testing) results page ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/ actions/workflows/test.yml)).
+! [image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
 
-`dist`ディレクトリ内の`rhodonite.js`、またはそのminify版の`rhodonite.min.js`をプロジェクトフォルダー以下にコピーします。以下では`rhodonite.js`を用いた例を扱いますが、`rhodonite.min.js`に読み換えても問題ありません。
+Copy `rhodonite.js` in the `dist` directory or its minify version `rhodonite.min.js` under the project folder. The following example uses `rhodonite.js`, but you can replace it with `rhodonite.min.js`.
 
-### JavaScriptを用いたコーディング例
+### Coding example using JavaScript
 
-htmlファイルから`rhodonite.js`を参照することで、グローバルオブジェクト(window)のRnプロパティからRhodoniteを使えます。
-この場合、RhodoniteのUMD版を利用していることになります。
+By referring to `rhodonite.js` from the html file, you can use Rhodonite from the Rn property of the global object (window).
+In this case, you are using the UMD version of Rhodonite.
 
-たとえば、プロジェクトフォルダーが次の画像のように構成されているとします。
+For example, suppose your project folder is configured as in the following image.
 
-![use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
+! [use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
 
-このとき、`index.html`から次のようにRhodoniteを利用できます。
+In this case, you can use Rhodonite from `index.html` as follows
 
 ```html
 // index.html
 <body>
   <canvas id="world"></canvas>
-  <script src="./rhodonite.js"></script>
+  <script src=". /rhodonite.js"></script>
   <script>
     document.body.onload = async function load() {
       const gl = await Rn.System.init({
@@ -110,15 +110,15 @@ htmlファイルから`rhodonite.js`を参照することで、グローバル�
         canvas: document.getElementById('world'),
       });
 
-      // 3Dモデルの読み込みやdrawコールなど
+      // loading 3D model, draw call, etc.
     }
   </script>
 </body>
 ```
 
-TypeScriptを使う場合は次のようにします。
-UMD版ではRhodoniteの型の運用が通常よりも変則的になります。
-TypeScriptでコーディングする場合は、ESModule版かCommonJS版の利用を推奨します。
+If you use TypeScript, do the following
+The UMD version has more irregularities in the operation of Rhodonite types than usual.
+If you code in TypeScript, we recommend using the ESModule or CommonJS version.
 
 ```ts
 import _Rn from 'rhodonite'; // Use this for adding type annotations to window.Rn in this sample
