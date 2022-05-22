@@ -24,7 +24,7 @@ The following is an example using TypeScript.
 import Rn from 'rhodonite'; // use as CommonJS
 
 document.body.onload = async function load() {
-  const gl = await Rn.System.init({
+  await Rn.System.init({
     approach: Rn.ProcessApproach.UniformWebGL1,
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
@@ -50,7 +50,7 @@ If you have difficulty using bundlers such as Webpack, we recommend using the ES
 import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
 
 document.body.onload = async function load() {
-  const gl = await Rn.System.init({
+  await Rn.System.init({
     approach: Rn.ProcessApproach.UniformWebGL1,
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
@@ -105,7 +105,7 @@ In this case, you can use Rhodonite from `index.html` as follows
   <script src=". /rhodonite.js"></script>
   <script>
     document.body.onload = async function load() {
-      const gl = await Rn.System.init({
+      await Rn.System.init({
         approach: Rn.ProcessApproach.UniformWebGL1,
         canvas: document.getElementById('world'),
       });
@@ -129,7 +129,7 @@ declare const Rn: typeof _Rn; // Use the window.Rn as Rn
 
 
 async function load() {
-  const gl = Rn.System.init({
+  Rn.System.init({
     approach: Rn.ProcessApproach.UniformWebGL2,
     canvas: document.getElementById('world') as HTMLCanvasElement
   });
