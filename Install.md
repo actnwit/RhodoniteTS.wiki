@@ -31,7 +31,7 @@ document.body.onload = async function load() {
 
   // loading 3D models, draw calls, etc.
 }
-````
+```
 
 ### Using as an ESModule
 
@@ -42,9 +42,9 @@ You can also use it as an ESModule. The following is an example in TypeScript.
 ...
 <script type="module" src="main.js">
 ...
-``.
+```
 
-````ts
+```ts
 // main.ts
 import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
 
@@ -56,7 +56,7 @@ document.body.onload = async function load() {
 
   // loading 3D models, draw calls, etc.
 }
-````
+```
 
 ```
 // tsconfig.json
@@ -96,7 +96,8 @@ For example, suppose your project folder is configured as shown in the following
 
 In this case, you can use Rhodonite from ``index.html` as follows.
 
-```html:index.html
+```html
+// index.html
 <body>
   <canvas id="world"></canvas>
   <script src=". /rhodonite.js"></script>
@@ -111,5 +112,5 @@ In this case, you can use Rhodonite from ``index.html` as follows.
     }
   </script>
 </body>
-````
+```
 
