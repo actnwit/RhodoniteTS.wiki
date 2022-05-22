@@ -49,5 +49,5 @@ groupEntity.addChild(cubeEntity.getSceneGraph());
 
 Each of the shortcut methods provided can be found in the following file.
 
-https://github.com/actnwit/RhodoniteTS/blob/master/src/foundation/components/Transform/ITransfomEntity.ts
+https://github.com/actnwit/RhodoniteTS/blob/master/src/foundation/components/Transform/ITransformEntity.ts
 https://github.com/actnwit/RhodoniteTS/blob/master/src/foundation/components/SceneGraph/ISceneGraphEntity.ts
