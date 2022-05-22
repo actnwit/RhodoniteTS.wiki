@@ -26,7 +26,6 @@ await Rn.System.init({
 The following is a summary of the code up to this point.
 
 ```typescript
-const system = Rn.System.getInstance();
 // Set up System (specify process approach and pass in canvas)
 Rn.System.init({
   approach: Rn.ProcessApproach.FastestWebGL2,
