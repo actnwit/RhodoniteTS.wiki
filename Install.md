@@ -1,27 +1,27 @@
-Rhodonite can be installed in the following two ways
+Rhodoniteは以下の2通りの方法で導入できます。
 
-## Using npm repository
+## npmリポジトリを利用する方法
 
-Rhodonite can be installed using npm.
+Rhodoniteはnpmを用いて導入することができます。
 
-### Installing Rhodonite using npm
+### npmを用いたRhodoniteのインストール
 
-You can install Rhodonite from a terminal with the following command.
+ターミナルから以下のコマンドでRhodoniteをインストールできます。
 
 ```bash
 $ npm install rhodonite
 ```
 
-### Coding example when used with webpack
+### webpackと併用した場合のコーディング例
 
-You can import and use Rhodonite from JavaScript/TypeScript files under the `src` directory.
-In this case, Rhodonite is used as CommonJS.
+RhodoniteにはCommonJS版があり、Webpackなどのバンドラーを用いて利用することができます。
+（ブラウザはCommonJSを直接扱えないためです。）
 
-Here is an example using TypeScript
+以下はTypeScriptを用いた一例です。
 
 ```ts
 // main.ts
-import Rn from 'rhodonite'; // use as CommonJS
+import Rn from 'rhodonite'; // CommonJSとして利用
 
 document.body.onload = async function load() {
   const gl = await Rn.System.init({
@@ -29,16 +29,17 @@ document.body.onload = async function load() {
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
 
-  // loading 3D models, draw calls, etc.
+  // 3Dモデルの読み込みやdrawコールなど
 }
 ```
 
-### Using as an ESModule
+### ESModuleとして使う場合
 
-You can also use it as an ESModule. The following is an example in TypeScript.
+ESModuleとして利用することもできます。以下はTypeScriptでの例です。
+Webpackなどのバンドラーの利用が難しい場合は、ESModule版の利用を推奨します。
 
 ```
-<! -- index.html -->
+<!-- index.html -->
 ...
 <script type="module" src="main.js">
 ...
@@ -46,7 +47,7 @@ You can also use it as an ESModule. The following is an example in TypeScript.
 
 ```ts
 // main.ts
-import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
+import Rn from 'rhodonite/dist/esm/index.js'; // ESModuleとして利用
 
 document.body.onload = async function load() {
   const gl = await Rn.System.init({
@@ -54,7 +55,7 @@ document.body.onload = async function load() {
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
 
-  // loading 3D models, draw calls, etc.
+  // 3Dモデルの読み込みやdrawコールなど
 }
 ```
 
@@ -70,37 +71,38 @@ document.body.onload = async function load() {
 }
 ```
 
-## How to use the runtime in the GitHub repository
+## GitHubリポジトリ内のランタイムを使用する方法
 
-In this method, you copy the Rhodonite runtime (the js file for execution) to the project folder where you want to deploy it, and refer to it for use.
+この方法では、導入したいプロジェクトフォルダーにRhodoniteランタイム（実行用のjsファイル）をコピーし、それを参照して利用します。
 
-### Copy the Rhodonite runtime
+### Rhodoniteランタイムのコピー
 
-There is a `dist` directory in the Rhodonite GitHub repository.
-Clone the repository and do build, Rhodonite runtime will be generated under the dist directory.
+RhodoniteのGitHubリポジトリには`dist`ディレクトリが存在します。
+リポジトリをCloneしてbuildを行うと、dist/umdディレクトリ以下にRhodoniteランタイムが生成されます。
 
-! [dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
+![dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
 
-Or, the CI (automated test) result page ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/ actions/workflows/test.yml)).
-! [image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
+または、CI(自動テスト)結果ページ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml))のテストが成功したリンク先のArtifactの欄からdistフォルダの内容をZipダウンロードして入手することも可能です。
+![image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
 
-Copy `rhodonite.js` in the `dist` directory or its minify version `rhodonite.min.js` under the project folder. The following example uses `rhodonite.js`, but you can replace it with `rhodonite.min.js`.
+`dist`ディレクトリ内の`rhodonite.js`、またはそのminify版の`rhodonite.min.js`をプロジェクトフォルダー以下にコピーします。以下では`rhodonite.js`を用いた例を扱いますが、`rhodonite.min.js`に読み換えても問題ありません。
 
-### Coding example using JavaScript
+### JavaScriptを用いたコーディング例
 
-By referring to `rhodonite.js` from the html file, you can use Rhodonite from the Rn property of the global object (window).
+htmlファイルから`rhodonite.js`を参照することで、グローバルオブジェクト(window)のRnプロパティからRhodoniteを使えます。
+この場合、RhodoniteのUMD版を利用していることになります。
 
-For example, suppose your project folder is configured as shown in the following image.
+たとえば、プロジェクトフォルダーが次の画像のように構成されているとします。
 
-! [use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
+![use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
 
-In this case, you can use Rhodonite from ``index.html` as follows.
+このとき、`index.html`から次のようにRhodoniteを利用できます。
 
 ```html
 // index.html
 <body>
   <canvas id="world"></canvas>
-  <script src=". /rhodonite.js"></script>
+  <script src="./rhodonite.js"></script>
   <script>
     document.body.onload = async function load() {
       const gl = await Rn.System.init({
@@ -108,9 +110,36 @@ In this case, you can use Rhodonite from ``index.html` as follows.
         canvas: document.getElementById('world'),
       });
 
-      // loading 3D model, draw call, etc.
+      // 3Dモデルの読み込みやdrawコールなど
     }
   </script>
 </body>
 ```
 
+TypeScriptを使う場合は次のようにします。
+UMD版ではRhodoniteの型の運用が通常よりも変則的になります。
+TypeScriptでコーディングする場合は、ESModule版かCommonJS版の利用を推奨します。
+
+```ts
+import _Rn from 'rhodonite'; // Use this for adding type annotations to window.Rn in this sample
+import { CameraComponent, RenderPass } from 'rhodonite'; // for type annotations for umd usage
+
+declare const window: any;
+declare const Rn: typeof _Rn; // Use the window.Rn as Rn
+
+
+async function load() {
+  const gl = Rn.System.init({
+    approach: Rn.ProcessApproach.UniformWebGL2,
+    canvas: document.getElementById('world') as HTMLCanvasElement
+  });
+
+  // Camera
+  const cameraEntity = Rn.EntityHelper.createCameraControllerEntity();
+  const cameraComponent: CameraComponent = cameraEntity.getCamera();
+
+  ...
+  (After that, please refer to the sample codes.)
+  ...
+
+```
