@@ -80,10 +80,10 @@ In this method, you copy the Rhodonite runtime (the js file for execution) to th
 There is a `dist` directory in the Rhodonite GitHub repository.
 Clone the repository and do build, Rhodonite runtime will be generated under the dist/umd directory.
 
-! [dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
+![dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
 
 Or, the CI (automated testing) results page ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/ actions/workflows/test.yml)).
-! [image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
+![image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
 
 Copy `rhodonite.js` in the `dist` directory or its minify version `rhodonite.min.js` under the project folder. The following example uses `rhodonite.js`, but you can replace it with `rhodonite.min.js`.
 
@@ -94,7 +94,7 @@ In this case, you are using the UMD version of Rhodonite.
 
 For example, suppose your project folder is configured as in the following image.
 
-! [use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
+![use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
 
 In this case, you can use Rhodonite from `index.html` as follows
 
@@ -144,7 +144,7 @@ async function load() {
 
 ```
 
-Convey the TypeScript code as follows
+Compile the TypeScript code as follows
 
 ```bash
 $ npx tsc . /main.ts --lib es2015,dom --target es2015 --module umd --moduleResolution node
