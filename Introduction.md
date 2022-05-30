@@ -41,7 +41,7 @@ By having entities, which are entities in the 3D space, carry various components
 async function main() {
 
     // Rhodonite initialization. Specify the drawing processing method (UniformWebGL2 in this case) and the canvas to draw to
-    const gl = await Rn.System.init({
+    await Rn.System.init({
       approach: Rn.ProcessApproach.UniformWebGL2,
       canvas: document.getElementById('world')
     });
