@@ -23,7 +23,7 @@ To add a component to an Entity, do the following.
 
 In practice, we would use the EntityHelper methods that return a Component-loaded Entity.
 
-````ts
+```ts
 const groupEntity = Rn.EntityHelper.createGroupEntity(); // with TransformComponent, SceneGraphComponent
 const meshEntity = Rn.EntityHelper.createMeshEntity(); // with TransformComponent, SceneGraphComponent, MeshComponent, MeshRendererComponent
 ```
