@@ -8,6 +8,16 @@ Several basic shapes can be created using the MeshHelper class. These functions 
   cubeEntity.translate = Rn.Vector3.fromCopy3(0, 3, 0);
 ````
 
+The following basic shapes are available.
+
+* Plane
+* Grid
+* Cube
+* Axis
+* Joint
+* Line
+* Sphere
+
 Here is a sample for reference.
 
 - [Primitives](https://github.com/actnwit/RhodoniteTS/blob/master/samples/test_e2e/Primitives/main.ts)
