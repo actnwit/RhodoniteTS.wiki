@@ -78,28 +78,6 @@ This component is responsible for light functions. Currently supports point ligh
 
 Components for playing back effects from the open-source effects tool `Effekseer`.
 
-## Entity and Component
-
-### Create and mount a Component when creating an Entity.
-
-A code sample is shown below.
-First, obtain an instance of the repository class EntityRepository that manages all Entities.
-Then, in the entityRepository.createEntity() method, specify one or more components as an array that you want to preload onto the Entity you are creating.
-
-```javascript
-const entityRepository = Rn.EntityRepository.getInstance();
-const meshEntity = entityRepository.createEntity(
-  [Rn.TransformComponent, Rn.SceneGraphComponent, Rn.MeshComponent, Rn.MeshRendererComponent])
-````
-
-### Adding components to Entity afterward
-
-Do the following
-
-````javascript
-entityRepository.addComponentsToEntity([AnimationComponent], meshEntity.entityUID);
-```
-
 ### Component Processing Flow
 
 #### Starting point for processing
