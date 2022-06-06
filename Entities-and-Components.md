@@ -15,10 +15,10 @@ const entity = Rn.EntityRepository.createEntity();
 To add a component to an Entity, do the following.
 
 ```ts
-  const entityAddedComponent = Rn.EntityRepository.addComponentToEntity(
-    TransformComponent,
-    entity
-  );
+const entityAddedComponent = Rn.EntityRepository.addComponentToEntity(
+  TransformComponent,
+  entity
+);
 ```
 
 In practice, we would use the EntityHelper methods that return a Component-loaded Entity.
