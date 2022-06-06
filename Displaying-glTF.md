@@ -1,7 +1,7 @@
 This section explains how to display glTF in Rhodonite.
 Rhodonite supports glTF1 and glTF2 and VRM.
 
-## Minimum code description
+## How to import glTF
 
 ### Using GltfImporter
 The easiest way is to use the GltfImporter class.
