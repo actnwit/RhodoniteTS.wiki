@@ -21,7 +21,7 @@ To add a component to an Entity, do the following.
   );
 ```
 
-In practice, we would use the EntityHelper group of methods that return a Component-loaded Entity.
+In practice, we would use the EntityHelper methods that return a Component-loaded Entity.
 
 ````ts
 const groupEntity = Rn.EntityHelper.createGroupEntity(); // with TransformComponent, SceneGraphComponent
