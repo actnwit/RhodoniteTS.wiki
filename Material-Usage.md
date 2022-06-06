@@ -3,7 +3,7 @@
 Rhodonite has many material classes. To generate them, use the MaterialHelper class.
 
 ```typescript
-const material = MaterialHelper.createPbrUberMaterial()
+const material = Rn.MaterialHelper.createPbrUberMaterial()
 ```
 
 ## Setting shader parameters to Material
@@ -11,13 +11,13 @@ const material = MaterialHelper.createPbrUberMaterial()
 Shader parameters are done for the Material class that holds the shader.
 
 ```typescript
-material.setParameter(ShaderSemantics.BaseColorFactor, Vector4.fromCopy4(1, 1, 1, 1));
+material.setParameter(Rn.ShaderSemantics.BaseColorFactor, Rn.Vector4.fromCopy4(1, 1, 1, 1));
 ````
 
 To pass the texture to the shader, do the following
 
 ```typescript
-material.setTextureParameter(ShaderSemantics.BaseColorTexture, rnTexture);
+material.setTextureParameter(Rn.ShaderSemantics.BaseColorTexture, rnTexture);
 ```
 
 ## Apply Material
@@ -25,17 +25,17 @@ material.setTextureParameter(ShaderSemantics.BaseColorTexture, rnTexture);
 The created materials can be used in Primitive and MeshHelper class methods.
 
 ```typescript
-const primitive = Primitive.createPrimitive({
+const primitive = Rn.Primitive.createPrimitive({
   indices: indices,
-  attributeSemantics: [VertexAttribute.Position.XYZ],
+  attributeSemantics: [Rn.VertexAttribute.Position.XYZ],
   attributes: [positions],
-  primitiveMode: PrimitiveMode.Lines,
+  primitiveMode: Rn.PrimitiveMode.Lines,
 });
 primitive.material = mateiral;
 ````
 
 ````typescript
-const sphere = MeshHelper.createSphere({
+const sphere = Rn.MeshHelper.createSphere({
     radius: 1,
     widthSegments: 10,
     heightSegments: 10,
