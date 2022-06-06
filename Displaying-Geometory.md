@@ -111,17 +111,14 @@ const load = async function () {
     const meshComponent = firstEntity.getMesh();
     meshComponent.setMesh(originalMesh);
 
-    const draw = function(time) {
-        system.processAuto();
-        requestAnimationFrame(draw);
-    }
-
-    draw();
+    Rn.System.startRenderLoop(()=>{
+      Rn.System.processAuto();
+    });
 }
 
 document.body.onload = load;
 ```
 
-The jsfiddle version is here.
+jsfiddle版はこちらです。
 
-https://jsfiddle.net/emadurandal/3ou8bgj1/9/
+https://jsfiddle.net/emadurandal/xgw9e3y7/4/
