@@ -9,7 +9,7 @@
 ## Design
 
 1. [[Code of Identifiers]]
-2. [[Components]]
+2. [[Entities and Components]]
 3. [[Memory Models]]
 4. [[Frame, Expression and RenderPass]]
 5. [[Geometory]]
@@ -42,7 +42,7 @@
 ## 設計
 
 1. [[ID規則]]
-2. [[コンポーネント]]
+2. [[エンティティとコンポーネント]]
 3. [[メモリモデル]]
 4. [[FrameとExpressionとRenderPass]]
 5. [[ジオメトリ]]
