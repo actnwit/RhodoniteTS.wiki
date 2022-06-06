@@ -1,7 +1,7 @@
 RhodoniteでのglTFの表示のやり方を説明します。
 RhodoniteはglTF1とglTF2、VRMをサポートしています。
 
-## 最小限のコードの説明
+## glTFのインポート方法
 
 ### GltfImporterを使う
 一番簡単な方法は、GltfImporterクラスを使うことです。
