@@ -1,8 +1,36 @@
 Rhodonite uses the component system, which is also found in Unity and Unreal Engine.
-By loading one or more components onto an Entity, meaning an object in 3D space, the Entity acquires the functionality of the loaded components.
+By loading one or more components onto an Entity, meaning an object in 3D space, the Entity acquires the functionality of the loaded component.
 
+## About Entity
+
+Entity is the equivalent of an object in 3D space; an Entity itself is nothing more than a container with its own ID.
+By adding components with various functions to the Entity, the Entity can perform those functions in the 3D space.
+
+To create an Entity, do the following
+
+```ts
+const entity = Rn.EntityRepository.createEntity();
+```
+
+To add a component to an Entity, do the following.
+
+```ts
+  const entityAddedComponent = Rn.EntityRepository.addComponentToEntity(
+    TransformComponent,
+    entity
+  );
+```
+
+In practice, we would use the EntityHelper group of methods that return a Component-loaded Entity.
+
+````ts
+const groupEntity = Rn.EntityHelper.createGroupEntity(); // with TransformComponent, SceneGraphComponent
+const meshEntity = Rn.EntityHelper.createMeshEntity(); // with TransformComponent, SceneGraphComponent, MeshComponent, MeshRendererComponent
+```
 
 ## Typical components
+
+Here are some typical components.
 
 ### Transform component
 
