@@ -1,4 +1,4 @@
-# glTF 2.0 Extensions support status at RhodoniteTS v0.8.6
+# glTF 2.0 Extensions support status at RhodoniteTS v0.8.7
 
 - [x] [KHR_draco_mesh_compression](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_draco_mesh_compression) 
 - [x] [KHR_lights_punctual](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_lights_punctual)
