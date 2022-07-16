@@ -25,7 +25,7 @@ import Rn from 'rhodonite'; // use as CommonJS
 
 document.body.onload = async function load() {
   await Rn.System.init({
-    approach: Rn.ProcessApproach.UniformWebGL1,
+    approach: Rn.ProcessApproach.Uniform,
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
 
@@ -51,7 +51,7 @@ import Rn from 'rhodonite/dist/esm/index.mjs'; // use as ESModule
 
 document.body.onload = async function load() {
   await Rn.System.init({
-    approach: Rn.ProcessApproach.UniformWebGL1,
+    approach: Rn.ProcessApproach.Uniform,
     canvas: document.getElementById('world') as HTMLCanvasElement,
   });
 
