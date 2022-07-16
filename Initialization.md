@@ -7,7 +7,7 @@ For the latest Rhodonite we recommend FastestWebGL2.
 
 ```javascript
 await Rn.System.init({
-  approach: Rn.ProcessApproach.FastestWebGL2,
+  approach: Rn.ProcessApproach.DataTexture,
   canvas: document.getElementById('world')
 };
 ```
@@ -16,10 +16,8 @@ await Rn.System.init({
 
 | Type | Characteristics | WebGL version that works |
 |:-----------|------------|:------------:|
-| UniformWebGL1 | Uniform variables are used to pass shader parameters; suitable for troubleshooting because you can check the parameters passed to the uniform variables in e.g. specter.js. | WebGL1 |
-| UniformWebGL2 | Uniform variables are used to pass shader parameters; this is suitable for troubleshooting because you can check the parameters to be passed to the uniform variables in e.g. spector.js. | UniformWebGL2 | Uniform variable is used to pass shader parameters.
-| FastestWebGL1 | Uses floating-point textures for passing shader parameters. This allows a large number of parameters to be passed, making it suitable for mobile devices. On the other hand, performance may be degraded when rendering at high resolutions. | WebGL1 |
-| FastestWebGL2 | Uses floating-point textures for passing shader parameters. This allows a large number of parameters to be passed, making it suitable for mobile devices. On the other hand, there are cases of performance degradation when rendering at high resolutions. WebGL2 | WebGL2 | WebGL2 | WebGL2
+| Uniform | Uniform variables are used to pass shader parameters; this is suitable for troubleshooting because you can check the parameters to be passed to the uniform variables in e.g. spector.js. | UniformWebGL2 | Uniform variable is used to pass shader parameters.
+| DataTexture | Uses floating-point textures for passing shader parameters. This allows a large number of parameters to be passed, making it suitable for mobile devices. On the other hand, there are cases of performance degradation when rendering at high resolutions. WebGL2 | WebGL2 | WebGL2 | WebGL2
 
 ## Summary
 
@@ -28,7 +26,7 @@ The following is a summary of the code up to this point.
 ```typescript
 // Set up System (specify process approach and pass in canvas)
 await Rn.System.init({
-  approach: Rn.ProcessApproach.FastestWebGL2,
+  approach: Rn.ProcessApproach.DataTexture,
   canvas: document.getElementById('world')
 });
 ```
