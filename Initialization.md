@@ -3,7 +3,7 @@ Initialization of Rhodonite is simple.
 In the Rn.System.init method, specify the process approach and the Canvas to draw to. Don't forget to specify `await`.
 
 Depending on which process approach is chosen, the internal processing of WebGL differs.
-For the latest Rhodonite we recommend FastestWebGL2.
+For the latest Rhodonite we recommend DataTexture.
 
 ```javascript
 await Rn.System.init({
