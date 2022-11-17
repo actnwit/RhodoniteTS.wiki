@@ -1,10 +1,14 @@
+# API Reference
+
+- See: [API Reference](https://actnwit.github.io/RhodoniteTS/api/modules.html)
+
+# Status
+
+- [[glTF Extensions]]
+
 # RhodoniteTS Document (English)
 
 ## [[Introduction]]
-
-## Status
-
-- [[glTF Extensions]]
 
 ## Design
 
