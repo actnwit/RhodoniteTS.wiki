@@ -6,36 +6,36 @@ Rhodonite is a web3D library written in TypeScript.
 
 ### Component Oriented
 
-　It employs a component-oriented design, which is also seen in the Unity game engine.
+It employs a component-oriented design, which is also seen in the Unity game engine.
 By having entities, which are entities in the 3D space, carry various components, "objects" are given functions.
 
-　A component is a minimal unit of various functions that gives an "object" capabilities, and is represented by a TypeScript class.
-　
-　Components, which are the unit of functionality, are mounted on entities, which are the containers, to increase their functionality.
+A component is a minimal unit of various functions that gives an "object" capabilities, and is represented by a TypeScript class.
 
-　This approach is superior to classical class inheritance programming in terms of flexibility and code maintainability. It is the predominant design approach in today's game engines.
+Components, which are the unit of functionality, are mounted on entities, which are the containers, to increase their functionality.
+
+This approach is superior to classical class inheritance programming in terms of flexibility and code maintainability. It is the predominant design approach in today's game engines.
 
 ### Blittable Memory Architecture
 
-　Each member variable of Rhodonite's component classes is memory contiguous.
+Each member variable of Rhodonite's component classes is memory contiguous.
 
-　Rhodonite first obtains a huge ArrayBuffer memory pool and assigns memory from that pool to each field member of the component.
-　Each field member is memory contiguous across entities (potentially taking other memory layouts), which helps improve CPU cache memory hit rates.
- 
-　In addition, this huge memory pool can be sent to the GPU as textures all at once before rendering, and multiple meshes can be drawn as instances for fast scene rendering.
-　The shaders obtain the location and material information from the texture where each entity is drawn. This is called the blittable memory architecture in Rhodonite.
+Rhodonite first obtains a huge ArrayBuffer memory pool and assigns memory from that pool to each field member of the component.
+Each field member is memory contiguous across entities (potentially taking other memory layouts), which helps improve CPU cache memory hit rates.
 
-　In WebGL, updating uniform variables is always a major performance bottleneck.
-　The blittable memory architecture avoids this bottleneck by sending all data to the GPU at once as a texture without using setUniform.
+In addition, this huge memory pool can be sent to the GPU as textures all at once before rendering, and multiple meshes can be drawn as instances for fast scene rendering.
+The shaders obtain the location and material information from the texture where each entity is drawn. This is called the blittable memory architecture in Rhodonite.
 
-　This mechanism provides particularly high performance when a large number of geometry batches must be drawn (instance drawing) with a relatively small number of polygons.
-　Even in the case of non-instance rendering, the system avoids heavy setUniform-type processing, resulting in higher performance in many cases than with normal rendering methods.
+In WebGL, updating uniform variables is always a major performance bottleneck.
+The blittable memory architecture avoids this bottleneck by sending all data to the GPU at once as a texture without using setUniform.
 
-　It is also suitable for cases where shaders must access complex and large amounts of data, such as in games.
+This mechanism provides particularly high performance when a large number of geometry batches must be drawn (instance drawing) with a relatively small number of polygons.
+Even in the case of non-instance rendering, the system avoids heavy setUniform-type processing, resulting in higher performance in many cases than with normal rendering methods.
+
+It is also suitable for cases where shaders must access complex and large amounts of data, such as in games.
 　
 ### Rhodonite Introduction
 
- The following Listing 1-1 shows the minimum code for polygon display in Rhodonite at this time.
+The following Listing 1-1 shows the minimum code for polygon display in Rhodonite at this time.
 
 ````javascript
 async function main() {
@@ -95,4 +95,4 @@ async function main() {
 ````
 List 1-1
 
- The design of the Primitive class is designed to conceptually fit the glTF2 format.
+The design of the Primitive class is designed to conceptually fit the glTF2 format.
