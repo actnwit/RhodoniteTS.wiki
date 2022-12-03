@@ -31,9 +31,10 @@ RnMはglTF2の各項目のインデックスで結ばれた論理的な接続関
 これをModelConverterに渡すことで読み込んだglTFのシーングラフのルートのEntityを得ます。
 
 ```typescript
-    const rnm = await Rn.Gltf2Importer.import(
+    const result = await Rn.Gltf2Importer.import(
       '../../../assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'
     );
+    const rnm = result.unwrapForce();
     const rootGroup = Rn.ModelConverter.convertToRhodoniteObject(rnm);
 
     const expression = new Rn.Expression();
