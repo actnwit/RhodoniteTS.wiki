@@ -10,13 +10,14 @@ Several basic shapes can be created using the MeshHelper class. These functions 
 
 The following basic shapes are available.
 
-* Plane
-* Grid
-* Cube
-* Axis
-* Joint
-* Line
-* Sphere
+* Plane - [Rn.MeshHelper.createPlane()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L14)
+* Grid - [Rn.MeshHelper.createGrid()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L42)
+* Cube - [Rn.MeshHelper.createCube()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L57)
+* Axis - [Rn.MeshHelper.createAxis()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L88)
+* Joint - [Rn.MeshHelper.createJoint()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L81)
+* Line - [Rn.MeshHelper.createLine()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L29)
+* Sphere - [Rn.MeshHelper.creteSphere()](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MeshHelper.ts#L68)
+
 
 Here is a sample for reference.
 
