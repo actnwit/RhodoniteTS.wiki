@@ -6,10 +6,22 @@ RhodoniteはglTF1とglTF2、VRMをサポートしています。
 ### GltfImporterを使う
 一番簡単な方法は、GltfImporterクラスを使うことです。
 このクラスはglTF1とglTF2、VRMを自動的に判定して適切にロードします。
-このクラスのimportメソッドはawaitを使って呼び出すとexpressionを返します。このexpressionはそのままSystemクラスのprocessメソッドに渡して描画できます。
+このクラスのimportメソッドはawaitを使って呼び出すとIResult型のオブジェクトを返します。
+読み込みが成功している場合、getメソッドを使って中身のexpressionオブジェクトを取り出すことができます。
+このexpressionはそのままSystemクラスのprocessメソッドに渡して描画できます。
 
 ```typescript
-const expression = await Rn.GltfImporter.import(gltfUrl, loadOption);
+const result = await Rn.GltfImporter.import(gltfUrl, loadOption);
+if (result.isOK()) {
+  const expression = result.get();
+}
+```
+
+成功したかのチェックが面倒な場合は、unwrapForce()メソッドで強制的に取り出すことも可能ですが、resultの結果がエラーだった場合は例外が発生します。
+
+```typescript
+const result = await Rn.GltfImporter.import(gltfUrl, loadOption);
+const expression = result.unwrapForce();
 ```
 
 ## Gltf1ImporterまたはGltf2Importerを使う
