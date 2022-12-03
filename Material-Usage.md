@@ -1,6 +1,6 @@
 ## Create Material
 
-Rhodonite has many material classes. To generate them, use the MaterialHelper class.
+Rhodonite has many material classes. To generate them, use the [MaterialHelper object](https://github.com/actnwit/RhodoniteTS/blob/4219ddad/src/foundation/helpers/MaterialHelper.ts#L1001).
 
 ```typescript
 const material = Rn.MaterialHelper.createPbrUberMaterial()
