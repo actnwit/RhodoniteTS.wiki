@@ -26,7 +26,7 @@ const expression = result.unwrapForce();
 
 ## Gltf1ImporterまたはGltf2Importerを使う
 
-バージョンを決めうちしたImporterもあります。Gltf1ImporterまたはGltf2Importerです。これらはexpressionではなく、[RnM2](https://github.com/actnwit/RhodoniteTS/blob/master/src/types/RnM2.ts)という独自形式のデータを返します。
+バージョンを決めうちしたImporterもあります。Gltf1ImporterまたはGltf2Importerです。これらはexpressionではなく、[RnM2](https://github.com/actnwit/RhodoniteTS/blob/master/src/types/RnM2.ts)という独自形式のデータをResultオブジェクトに包んで返します。
 RnMはglTF2の各項目のインデックスで結ばれた論理的な接続関係を、実際のオブジェクトの参照として解決した状態のglTFデータです。
 これをModelConverterに渡すことで読み込んだglTFのシーングラフのルートのEntityを得ます。
 
