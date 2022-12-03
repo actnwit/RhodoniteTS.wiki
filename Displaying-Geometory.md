@@ -23,6 +23,8 @@ Here is a sample for reference.
 
 - [Primitives](https://github.com/actnwit/RhodoniteTS/blob/master/samples/test_e2e/Primitives/main.ts)
 
+![image](https://user-images.githubusercontent.com/3821214/205436440-8f9d271b-c083-41f4-8b61-04fe9b09eecc.png)
+
 ## If you prepare your own vertex data
 
 Vertex data can be defined as follows
