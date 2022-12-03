@@ -31,9 +31,10 @@ RnM2 is the glTF2 data in which the logical connection relationships between the
 This is passed to ModelConverter to obtain the Entity of the root of the scene graph of the read glTF.
 
 ```typescript
-    const rnm = await Rn.Gltf2Importer.import(
-      '... /... /... /assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'.
+    const result = await Rn.Gltf2Importer.import(
+      '../../../assets/gltf/glTF-Sample-Models/2.0/BoxAnimated/glTF/BoxAnimated.gltf'
     );
+    const rnm = result.unwrapForce();
     const rootGroup = Rn.ModelConverter.convertToRhodoniteObject(rnm);
 
     const expression = new Rn.Expression();
