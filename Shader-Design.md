@@ -178,7 +178,7 @@ On the other hand, the following comment syntax is resolved dynamically by Rhodo
 /* shaderity: @{getters} */
 ```
 
-Also, the following uniform variable declarations are actually converted to parameter passing via floating point texture rather than uniform if FastestWebGL1 or FastestWebGL2 is used for the rendering approach. Various additional information can also be given in comments after the declaration.
+Also, the following uniform variable declarations are actually converted to parameter passing via floating point texture rather than uniform if DataTexture is used for the rendering approach. Various additional information can also be given in comments after the declaration.
 
 ```
 uniform int u_shadingModel; // initialValue=0
