@@ -12,7 +12,7 @@ This expression can be passed directly to the process method of the System class
 
 ```typescript
 const result = await Rn.GltfImporter.import(gltfUrl, loadOption);
-if (result.isOK()) {
+if (result.isOk()) {
   const expression = result.get();
 }
 ```
