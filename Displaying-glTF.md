@@ -26,7 +26,7 @@ const expression = result.unwrapForce();
 
 ## Use Gltf1Importer or Gltf2Importer
 
-There are also version-specific Importers, such as the Gltf1Importer or Gltf2Importer. These return data in a proprietary format called [RnM2](https://github.com/actnwit/RhodoniteTS/blob/master/src/types/RnM2.ts), rather than expression.
+There are also version-specific Importers, such as the Gltf1Importer or Gltf2Importer. These return data in a proprietary format called [RnM2](https://github.com/actnwit/RhodoniteTS/blob/master/src/types/RnM2.ts) in result object rather than expression.
 RnM2 is the glTF2 data in which the logical connection relationships between the indexes of the glTF items are resolved to references to the actual objects.
 This is passed to ModelConverter to obtain the Entity of the root of the scene graph of the read glTF.
 
