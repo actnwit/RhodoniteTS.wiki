@@ -17,6 +17,21 @@ renderPass1.cameraComponent = cameraComponent;
 renderPass1.setFramebuffer(framebuffer);
 ```
 
+### MSAA
+
+RenderPass allows you to configure MSAA settings.
+An additional render target required to perform MSAA called Resolve is set with the setResolveFramebuffer method.
+
+```javascript
+const renderPass1 = new Rn.RenderPass();
+const framebufferMsaa = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 1, {})
+const framebufferResolve = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 1, {})
+renderPass1.toClearColorBuffer = true;
+renderPass1.cameraComponent = cameraComponent;
+renderPass1.setFramebuffer(framebufferMsaa);
+renderPass1.setResolveFramebuffer(framebufferMsaa);
+```
+
 ## Expression
 
 An Expression is a grouping of multiple render passes and is the unit for realizing some kind of CG expression in real-time CG with Rhodonite.
