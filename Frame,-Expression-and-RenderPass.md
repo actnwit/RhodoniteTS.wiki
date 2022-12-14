@@ -24,8 +24,12 @@ An additional render target required to perform MSAA called Resolve is set with 
 
 ```javascript
 const renderPass1 = new Rn.RenderPass();
-const framebufferMsaa = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 1, {})
-const framebufferResolve = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 1, {})
+const framebufferMsaa = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 0, {
+    isMSAA: true,
+    sampleCountMSAA: 4,
+    createDepthBuffer: true,
+});
+const framebufferResolve = Rn.RenderableHelper.createTexturesForRenderTarget(600, 600, 1, {});
 renderPass1.toClearColorBuffer = true;
 renderPass1.cameraComponent = cameraComponent;
 renderPass1.setFramebuffer(framebufferMsaa);
