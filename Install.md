@@ -47,7 +47,7 @@ If you have difficulty using bundlers such as Webpack, we recommend using the ES
 
 ```ts
 // main.ts
-import Rn from 'rhodonite/dist/esm/index.mjs'; // use as ESModule
+import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
 
 document.body.onload = async function load() {
   await Rn.System.init({
