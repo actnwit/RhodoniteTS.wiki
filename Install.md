@@ -1,6 +1,6 @@
 Rhodonite can be installed in the following two ways
 
-## Using from npm repository
+## Using npm repository
 
 Rhodonite can be installed using npm.
 
@@ -48,6 +48,7 @@ If you have difficulty using bundlers such as Webpack, we recommend using the ES
 ```ts
 // main.ts
 import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
+// import Rn from 'rhodonite/dist/esmdev/index.js'; // use this if you want to display the source map or step through the library
 
 document.body.onload = async function load() {
   await Rn.System.init({
@@ -65,6 +66,8 @@ document.body.onload = async function load() {
   ...
   "compilerOptions": {
     "module": "ESNext",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
     ...
   }
   ...
@@ -80,10 +83,10 @@ In this method, you copy the Rhodonite runtime (the js file for execution) to th
 There is a `dist` directory in the Rhodonite GitHub repository.
 Clone the repository and do build, Rhodonite runtime will be generated under the dist/umd directory.
 
-![dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
+! [dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
 
 Or, the CI (automated testing) results page ([https://github.com/actnwit/RhodoniteTS/actions/workflows/test.yml](https://github.com/actnwit/RhodoniteTS/ actions/workflows/test.yml)).
-![image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
+! [image](https://user-images.githubusercontent.com/3821214/161414183-1d070606-771a-47e4-b5c3-330bcd5170d9.png)
 
 Copy `rhodonite.js` in the `dist` directory or its minify version `rhodonite.min.js` under the project folder. The following example uses `rhodonite.js`, but you can replace it with `rhodonite.min.js`.
 
@@ -94,7 +97,7 @@ In this case, you are using the UMD version of Rhodonite.
 
 For example, suppose your project folder is configured as in the following image.
 
-![use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
+! [use_runtime_directory](https://user-images.githubusercontent.com/3821214/161363360-26add3ca-54b2-4173-bf2c-aeb4add8168e.png)
 
 In this case, you can use Rhodonite from `index.html` as follows
 
@@ -106,7 +109,7 @@ In this case, you can use Rhodonite from `index.html` as follows
   <script>
     document.body.onload = async function load() {
       await Rn.System.init({
-        approach: Rn.ProcessApproach.UniformWebGL1,
+        approach: Rn.ProcessApproach.Uniform,
         canvas: document.getElementById('world'),
       });
 
@@ -130,7 +133,7 @@ declare const Rn: typeof _Rn; // Use the window.Rn as Rn
 
 async function load() {
   Rn.System.init({
-    approach: Rn.ProcessApproach.UniformWebGL2,
+    approach: Rn.ProcessApproach.Uniform,
     canvas: document.getElementById('world') as HTMLCanvasElement
   });
 
@@ -144,7 +147,7 @@ async function load() {
 
 ```
 
-Compile the TypeScript code as follows
+Convey the TypeScript code as follows.
 
 ```bash
 $ npx tsc . /main.ts --lib es2015,dom --target es2015 --module umd --moduleResolution node
@@ -155,4 +158,4 @@ Now that we have compiled the TypeScript code as a UMD, we can use reqiurejs or 
 ```html
 <script src="dist/umd/rhodonite.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="main.js"></script>
-````
+```
