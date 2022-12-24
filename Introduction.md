@@ -40,7 +40,7 @@ The following Listing 1-1 shows the minimum code for polygon display in Rhodonit
 ````javascript
 async function main() {
 
-    // Rhodonite initialization. Specify the drawing processing method (UniformWebGL2 in this case) and the canvas to draw to
+    // Rhodonite initialization. Specify the drawing processing method (Uniform in this case) and the canvas to draw to
     await Rn.System.init({
       approach: Rn.ProcessApproach.Uniform,
       canvas: document.getElementById('world')
