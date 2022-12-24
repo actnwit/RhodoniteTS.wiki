@@ -42,12 +42,12 @@ async function main() {
 
     // Rhodonite initialization. Specify the drawing processing method (UniformWebGL2 in this case) and the canvas to draw to
     await Rn.System.init({
-      approach: Rn.ProcessApproach.UniformWebGL2,
+      approach: Rn.ProcessApproach.Uniform,
       canvas: document.getElementById('world')
     });
 
     // Creation of Component-loaded Entity
-    const firstEntity = EntityHelper.createMeshEntity();
+    const firstEntity = Rn.EntityHelper.createMeshEntity();
 
     // create vertex data
     const indices = new Float32Array([
@@ -86,7 +86,7 @@ async function main() {
     // Drawing.
     // The existence of Entity is known internally by Rhodonite when it is created, so there is no need for the programmer to explicitly register Entity in the system.
     const draw = function(time) {
-        system.processAuto();
+        Rn.system.processAuto();
         requestAnimationFrame(draw);
     }
 
