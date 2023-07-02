@@ -65,7 +65,7 @@
 
 ## サンプル
 
-* https://bit.ly/2WIB6pV (Damaged Helmet)
+* [Damaged Helmet](https://editor.librn.com/?datatexture=1&gltfoption=%7B%0A%20%20%20%20%22fileType%22%3A%20null%2C%0A%20%20%20%20%22loaderExtensionName%22%3A%20null%2C%0A%20%20%20%20%22isNeededToMultiplyAlphaToColorOfPixelOutput%22%3A%20true%2C%0A%20%20%20%20%22isTextureImageToLoadPreMultipliedAlphaAsDefault%22%3A%20false%2C%0A%20%20%20%20%22isExistJointGizmo%22%3A%20false%2C%0A%20%20%20%20%22isBlend%22%3A%20true%2C%0A%20%20%20%20%22isDepthTest%22%3A%20true%2C%0A%20%20%20%20%22isMeshTransparentAsDefault%22%3A%20true%2C%0A%20%20%20%20%22extendedJson%22%3A%20null%2C%0A%20%20%20%20%22ignoreMeshList%22%3A%20%5B%22%22%5D%2C%0A%20%20%20%20%22autoDetectTextureTransparency%22%3A%20false%2C%0A%20%20%20%20%22autoResizeTexture%22%3A%20false%2C%0A%20%20%20%20%22tangentCalculationMode%22%3A%201%2C%0A%20%20%20%20%22defaultMaterialHelperArgumentArray%22%3A%20%5B%7B%0A%20%20%20%20%20%20%22isSkinning%22%3A%20true%2C%0A%20%20%20%20%20%20%22isMorphing%22%3A%20true%0A%20%20%20%20%7D%5D%0A%20%20%7D&gltfuri=https%3A%2F%2Fcdn.rawgit.com%2FKhronosGroup%2FglTF-Sample-Models%2Fa7942b82%2F2.0%2FDamagedHelmet%2FglTF%2FDamagedHelmet.gltf&simple=0)
 * https://bit.ly/2L7RJYm (Sponza)
 * https://bit.ly/3hpUzZb (Polly)
 
