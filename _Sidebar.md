@@ -28,6 +28,7 @@
 5. [[Displaying glTF]]
 6. [[Material Usage]]
 7. [[Render Pipeline]]
+8. [[Other Samples]]
 
 ## Sample
 
