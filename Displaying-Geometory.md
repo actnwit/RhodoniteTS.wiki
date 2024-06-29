@@ -11,6 +11,15 @@ const mesh = new Mesh();
 mesh.addPrimitive(primitive);
 ```
 
+## Adding to MeshComponent
+Once the mesh is set up, add the mesh to the MeshComponent of the Entity that wants to have the mesh.
+
+```typescript
+const meshEntity = Rn.EntityHelper.createMeshEntity();
+const meshComponent = meshEntity.getMesh();
+meshComponent.setMesh(mesh);
+```
+
 ## Basic Shapes
 
 Several basic shapes can be created using the MeshHelper class. These functions return the entities of the basic shapes created.
