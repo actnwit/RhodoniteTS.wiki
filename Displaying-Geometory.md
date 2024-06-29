@@ -20,6 +20,28 @@ const meshComponent = meshEntity.getMesh();
 meshComponent.setMesh(mesh);
 ```
 
+## Turning the render loop
+In the simplest use of Rhodonite, the Rhodonite engine automatically recognises the generated Mesh and Entity with just the coding up to this point, and the mesh is drawn by simply turning the following render loop.
+
+```typescript
+Rn.System.startRenderLoop(()=>{
+  Rn.System.processAuto();
+});
+```
+
+Alternatively, instead of having Rhodonite automatically recognise Entities with Mesh, you can specify it explicitly. In this case, use Expression and RenderPass. Think of an Expression as a single unit of CG representation; an Expression has multiple RenderPasses; a RenderPass corresponds to the concept of a RenderPass in real-time graphics.
+
+```typescript
+const renderPass = new Rn.RenderPass();
+renderPass.addEntities([meshEntity]);
+const expression = new Rn.Expression();
+expression.addRenderPasses([renderPass]);
+
+Rn.System.startRenderLoop(()=>{
+  Rn.System.process([expression]);
+});
+```
+
 ## Basic Shapes
 
 Several basic shapes can be created using the MeshHelper class. These functions return the entities of the basic shapes created.
