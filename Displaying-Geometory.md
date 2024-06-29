@@ -1,3 +1,16 @@
+## Structure of the geometry-related classes
+The class that stores the actual vertex data is the Primitive class.The Mesh class is the class that brings together multiple Primitive classes. Each Primitive class owns an instance of the Material class.
+
+```typescript
+const primitive = new Rn.Plane();
+primitive.generate({
+  width: 1, height: 1, uSpan: 1, vSpan: 1, isUVRepeat: false,
+  material: Rn.MaterialHelper.createPbrUberMaterial();
+});
+const mesh = new Mesh();
+mesh.addPrimitive(primitive);
+```
+
 ## Basic Shapes
 
 Several basic shapes can be created using the MeshHelper class. These functions return the entities of the basic shapes created.
