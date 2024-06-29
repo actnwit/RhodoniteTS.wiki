@@ -26,7 +26,7 @@ cubeTransformComponent.localScale = Rn.Vector3.fromCopy3(2, 2, 2);
 The SceneGraph component allows you to build parent-child relationships between Entities.
 
 ```typescript
-const groupEntity = Rn.EntityHelper.createSceneGraphEntity();
+const groupEntity = Rn.EntityHelper.createGroupEntity();
 const cubeEntity = Rn.MeshHelper.createCube();
 const groupSceneGraphComponent = groupEntity.getSceneGraph();
 groupSceneGraphComponent.addChild(cubeEntity.getSceneGraph());
@@ -35,7 +35,7 @@ groupSceneGraphComponent.addChild(cubeEntity.getSceneGraph());
 It can also manipulate translations and rotations in world space.
 
 ```typescript
-const groupEntity = Rn.EntityHelper.createSceneGraphEntity();
+const groupEntity = Rn.EntityHelper.createGroupEntity();
 groupEntity.position = Rn.Vector3.fromCopy3(0, 3, 0);
 groupEntity.eulerAngles = Rn.Vector3.fromCopy3(90, 0, 0);
 ```
