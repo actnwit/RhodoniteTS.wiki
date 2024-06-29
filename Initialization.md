@@ -16,8 +16,9 @@ await Rn.System.init({
 
 | Type | Characteristics |
 |:-----------|------------|
-| Uniform | Uniform variables are used to pass shader parameters; this is suitable for troubleshooting because you can check the parameters to be passed to the uniform variables in e.g. spector.js. | UniformWebGL2 | Uniform variable is used to pass shader parameters.
-| DataTexture | Uses floating-point textures for passing shader parameters. This allows a large number of parameters to be passed, making it suitable for mobile devices. On the other hand, there are cases of performance degradation when rendering at high resolutions. 
+| Uniform | Works with WebGL2. Uses Uniform variables for passing shader parameters, suitable for troubleshooting as you can check the parameters passed to Uniform variables in e.g. specter.js. |
+| DataTexture | Works with WebGL2. Uses floating point textures for passing shader parameters. Normally recommended to use this instead of Uniform. |
+| WebGPU | Works with WebGPU |
 
 ## Summary
 
