@@ -53,7 +53,7 @@ cubeEntity.localScale = Rn.Vector3.fromCopy3(2, 2, 2);
 cubeEntity.position = Rn.Vector3.fromCopy3(0, 3, 0);
 cubeEntity.eulerAngles = Rn.Vector3.fromCopy3(90, 0, 0);
 
-const groupEntity = Rn.EntityHelper.createSceneGraphEntity();
+const groupEntity = Rn.EntityHelper.createGroupEntity();
 groupEntity.addChild(cubeEntity.getSceneGraph());
 ```
 
