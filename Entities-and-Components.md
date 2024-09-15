@@ -21,7 +21,7 @@ const entityAddedComponent = Rn.EntityRepository.addComponentToEntity(
 );
 ```
 
-In practice, we would use the EntityHelper methods that return a Component-loaded Entity.
+In practice, we would use the `createXXXEntity` methods that return a Component-loaded Entity.
 
 ```ts
 const groupEntity = Rn.EntityHelper.createGroupEntity(); // with TransformComponent, SceneGraphComponent
