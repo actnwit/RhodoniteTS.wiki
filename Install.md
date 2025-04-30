@@ -12,16 +12,14 @@ You can install Rhodonite from a terminal with the following command.
 $ npm install rhodonite
 ```
 
-### Coding example when used with webpack
+### Coding example when used with bundler
 
-Rhodonite has a CommonJS version, which can be used with bundlers such as Webpack.
-(This is because browsers cannot handle CommonJS directly.)
-
+By using bundlers such as Webpack or Vite, Rhodonite can be easily imported and used. The following is an example using TypeScript.
 The following is an example using TypeScript.
 
 ```ts
 // main.ts
-import Rn from 'rhodonite'; // use as CommonJS
+import Rn from 'rhodonite';
 
 document.body.onload = async function load() {
   await Rn.System.init({
@@ -33,10 +31,9 @@ document.body.onload = async function load() {
 }
 ```
 
-### Using as an ESModule
+### Using without bundler
 
-You can also use it as an ESModule. The following is an example in TypeScript.
-If you have difficulty using bundlers such as Webpack, we recommend using the ESModule version.
+You can you Rhodonite without Bundler. The following is an example in TypeScript.
 
 ```html
 <! -- index.html -->
@@ -47,8 +44,8 @@ If you have difficulty using bundlers such as Webpack, we recommend using the ES
 
 ```ts
 // main.ts
-import Rn from 'rhodonite/dist/esm/index.js'; // use as ESModule
-// import Rn from 'rhodonite/dist/esmdev/index.js'; // use this if you want to display the source map or step through the library
+import Rn from 'node_modules/rhodonite/dist/esm/index.js'; // use as ESModule
+// import Rn from 'node_modules/rhodonite/dist/esmdev/index.js'; // use this if you want to display the source map or step through the library
 
 document.body.onload = async function load() {
   await Rn.System.init({
@@ -81,7 +78,7 @@ In this method, you copy the Rhodonite runtime (the js file for execution) to th
 ### Copy the Rhodonite runtime
 
 There is a `dist` directory in the Rhodonite GitHub repository.
-Clone the repository and do build, Rhodonite runtime will be generated under the dist/umd directory.
+Clone the repository and do build, Rhodonite runtime will be generated under the dist/iife directory.
 
 ![dist_dir](https://user-images.githubusercontent.com/3821214/161363331-ff417948-228b-460e-a11a-2cc8481f6df0.png)
 
@@ -93,7 +90,7 @@ Copy `rhodonite.js` in the `dist` directory or its minify version `rhodonite.min
 ### Coding example using JavaScript
 
 By referring to `rhodonite.js` from the html file, you can use Rhodonite from the Rn property of the global object (window).
-In this case, you are using the UMD version of Rhodonite.
+In this case, you are using the IIFE version of Rhodonite.
 
 For example, suppose your project folder is configured as in the following image.
 
@@ -120,12 +117,12 @@ In this case, you can use Rhodonite from `index.html` as follows
 ```
 
 If you use TypeScript, do the following
-The UMD version has more irregularities in the operation of Rhodonite types than usual.
+The IIFE version has more irregularities in the operation of Rhodonite types than usual.
 If you code in TypeScript, we recommend using the ESModule or CommonJS version.
 
 ```ts
 import _Rn from 'rhodonite'; // Use this for adding type annotations to window.Rn in this sample
-import { CameraComponent, RenderPass } from 'rhodonite'; // for type annotations for umd usage
+import { CameraComponent, RenderPass } from 'rhodonite'; // for type annotations for iife usage
 
 declare const window: any;
 declare const Rn: typeof _Rn; // Use the window.Rn as Rn
@@ -156,6 +153,6 @@ $ npx tsc . /main.ts --lib es2015,dom --target es2015 --module umd --moduleResol
 Now that we have compiled the TypeScript code as a UMD, we can use reqiurejs or something similar to load it in the browser.
 
 ```html
-<script src="dist/umd/rhodonite.js"></script>
+<script src="dist/iife/rhodonite.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="main.js"></script>
 ```
