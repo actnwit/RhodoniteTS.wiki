@@ -118,7 +118,7 @@ In this case, you can use Rhodonite from `index.html` as follows
 
 If you use TypeScript, do the following
 The IIFE version has more irregularities in the operation of Rhodonite types than usual.
-If you code in TypeScript, we recommend using the ESModule or CommonJS version.
+If you code in TypeScript, we recommend using the ESModule version.
 
 ```ts
 import _Rn from 'rhodonite'; // Use this for adding type annotations to window.Rn in this sample
